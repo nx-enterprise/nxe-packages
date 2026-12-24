@@ -7,7 +7,7 @@ OS=$(uname -s)
 ARCH=$(uname -m)
 
 # Set golang version
-GOVERSION=go1.20.1
+GOVERSION=go1.27.5
 
 # Set download URL based on OS and ARCH
 case $OS in
@@ -64,17 +64,23 @@ esac
 if command -v wget &>/dev/null; then
   wget -O go.tgz "$URL"
 elif command -v curl &>/dev/null; then
-  curl -o go.tgz "$URL"
+  curl -fsSL -o go.tgz "$URL"
 else
   echo "Please install wget or curl"
   exit 1
 fi
 
+# Verify the two container targets against https://go.dev/dl/
+case "$URL" in
+  *.linux-amd64.tar.gz) echo "174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91  go.tgz" | sha256sum --check ;;
+  *.linux-arm64.tar.gz) echo "6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb  go.tgz" | sha256sum --check ;;
+esac
+
 # Extract golang binary
-tar -vxzf go.tgz && rm go.tgz
-cp go/bin/* /usr/local/bin/
+tar -xzf go.tgz && rm go.tgz
 mv go /usr/local/go
-chmod +x /usr/local/bin/*
+# Keep the binaries under GOROOT so Go can locate its toolchain.
+ln -s /usr/local/go/bin/* /usr/local/bin/
 
 # test
 go version
