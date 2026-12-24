@@ -1,5 +1,5 @@
 #!/bin/bash
-#set -e
+set -e
 
 pushd /tmp # safely execute scripts from /tmp/scripts
 
@@ -54,24 +54,13 @@ Darwin)
   ;;
 esac
 
-# Download kubectl binary and checksum using wget or curl
-if command -v wget &>/dev/null; then
-  wget $URL
-  wget $URL.sha256sum
-elif command -v curl &>/dev/null; then
-  curl $URL
-  curl $URL.sha256sum
-else
-  echo "Please install wget or curl"
-  exit 1
-fi
-
-# validate cilium checksum
-sha256sum --check cilium-linux-$ARCH.tar.gz.sha256sum
-
-# install cilium cli
-tar xzvfC cilium-linux-$ARCH.tar.gz /usr/local/bin
-rm cilium-linux-$ARCH.tar.gz{,.sha256sum}
+# Use the release filename (amd64 on x86_64) for both verification and extraction.
+archive=${URL##*/}
+curl -fsSL --retry 3 "$URL" -o "$archive"
+curl -fsSL --retry 3 "$URL.sha256sum" -o "$archive.sha256sum"
+sha256sum --check "$archive.sha256sum"
+tar -xzf "$archive" -C /usr/local/bin
+rm "$archive" "$archive.sha256sum"
 
 chown -R $USERNAME:$USERNAME /usr/local/bin/cilium
 

@@ -1,4 +1,13 @@
 ARG VARIANT=jammy
+
+# Compile natively for each target instead of running the Go compiler under emulation.
+FROM --platform=$BUILDPLATFORM mcr.microsoft.com/vscode/devcontainers/base:${VARIANT} AS supervisor
+ARG NXE_SCRIPTS=/nxe/scripts
+COPY scripts/nxe-pre-golang.sh scripts/nxe-pre-supervisord.sh scripts/nxe-pre-cleanup.sh $NXE_SCRIPTS/
+RUN /bin/bash $NXE_SCRIPTS/nxe-pre-golang.sh
+ARG TARGETARCH
+RUN GOARCH=$TARGETARCH /bin/bash $NXE_SCRIPTS/nxe-pre-supervisord.sh
+
 FROM mcr.microsoft.com/vscode/devcontainers/base:${VARIANT}
 
 ARG NXE_SCRIPTS=/nxe/scripts
@@ -25,7 +34,7 @@ RUN /bin/bash $NXE_SCRIPTS/nxe-pre-deno.sh         # install deno
 RUN /bin/bash $NXE_SCRIPTS/nxe-pre-bun.sh          # install bun
 RUN /bin/bash $NXE_SCRIPTS/nxe-pre-git-config.sh   # git configuration
 RUN /bin/bash $NXE_SCRIPTS/nxe-pre-golang.sh       # golang install
-RUN /bin/bash $NXE_SCRIPTS/nxe-pre-supervisord.sh  # supervisord install
+COPY --from=supervisor /usr/local/bin/supervisord /usr/local/bin/supervisord
 RUN /bin/bash $NXE_SCRIPTS/nxe-pre-k8s-cli.sh      # install k8s cli
 RUN /bin/bash $NXE_SCRIPTS/nxe-pre-cilium-cli.sh   # install cilium cli
 RUN /bin/bash $NXE_SCRIPTS/nxe-pre-caddy.sh        # install caddy
@@ -33,7 +42,6 @@ RUN /bin/bash $NXE_SCRIPTS/nxe-pre-nerd-fonts.sh   # install Nerd Fonts
 RUN /bin/bash $NXE_SCRIPTS/nxe-pre-starship.sh     # install starship
 RUN /bin/bash $NXE_SCRIPTS/nxe-pre-cleanup.sh      # cleanup
 
-# Setting the ENTRYPOINT to docker-init.sh will configure non-root access
-# to the Docker socket. The script will also execute CMD as needed.
-ENTRYPOINT [ "/usr/local/share/docker-init.sh" ]
+# The docker-outside-of-docker feature supplies docker-init.sh in Dev Containers.
+# Standalone images use the base image's default entrypoint.
 CMD [ "sleep", "infinity" ]
