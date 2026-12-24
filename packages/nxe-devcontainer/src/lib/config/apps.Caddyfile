@@ -1,0 +1,22 @@
+#--------------------------------------------------------------------------
+# Caddy configuration
+# https://caddyserver.com/docs/caddyfile/options
+#--------------------------------------------------------------------------
+
+{
+  debug
+  local_certs
+  auto_https disable_redirects
+  admin 0.0.0.0:2019
+}
+
+#--------------------------------------------------------------------------
+# Reverse proxy
+# https://caddyserver.com/docs/caddyfile/directives/reverse_proxy
+#--------------------------------------------------------------------------
+
+# HTTP site block
+:5443 {
+  tls internal
+  reverse_proxy nxe-k3s-registry:5000
+}

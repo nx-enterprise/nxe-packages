@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "cli": "nx",
+  "description": "Run a Python or Django target",
+  "outputCapture": "direct-nodejs",
+  "properties": {
+    "cmd": {
+      "default": "python3",
+      "description": "Python interpreter executable",
+      "type": "string"
+    },
+    "cwd": {
+      "description": "Working directory relative to the workspace (defaults to the project root)",
+      "type": "string"
+    },
+    "main": {
+      "description": "Workspace-relative entry point",
+      "type": "string"
+    },
+    "templateType": {
+      "default": "default",
+      "enum": ["default", "django"],
+      "type": "string"
+    }
+  },
+  "required": ["main"],
+  "title": "Python executor",
+  "type": "object",
+  "version": 2
+}

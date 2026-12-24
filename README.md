@@ -1,30 +1,41 @@
 # Nx Enterprise
 
-## Dev Environment Minimum Requirements
+## Why? ... from the Maintainer
 
-Instructions assume a Windows 10/11 process.env.
+My company [Snyder Tech](https://snyder.tech) has standardized most of its new projects to combine the following tech:
 
-- Install and initialize [Dapr](https://docs.dapr.io/getting-started/install-dapr-cli/)
-- Install [Docker Desktop](https://docs.docker.com/get-docker/) and [Docker Compose](https://docs.docker.com/compose/install/)
-- Install [Git Credential Manager Core](https://github.com/GitCredentialManager/git-credential-manager)
-- Install [Visual Studio Code](https://code.visualstudio.com/)
-- Install this version of [NVM for Windows](https://github.com/coreybutler/nvm-windows/releases) and then add a few necessary global packages to your system:
-  ```bash
-  npm -g install nx yarn typescript npm@latest
-  ```
+- Nrwl's [Nx](https://nx.dev)
+- [Nx Cloud](https://nx.app/)
+- [AgentEnder](https://github.com/AgentEnder)'s excellent [@nx-dotnet](https://www.nx-dotnet.com/)
+- Angular + React Frontends, with NestJS/NodeJS backends
+- [Dapr](https://dapr.io/)
+- Kubernetes via [K3s](https://k3s.io/)
+  )
+- [Docker](https://www.docker.com/)
+- Amazing CLI tooling via ZSH + [Oh-My-Zsh](https://ohmyz.sh/)
 
-## Development Runtime
+This repo brings it all together, with almost as much effort as a click of a button! This is an excellent way to get started learning micro-services and kubernetes -- which is difficult for most developers at every stage of their modernizaiton journey.
 
-To get started developing, it is as simple as eating good pie. Don't forget to start by installing NodeJS packages: `yarn install`
+## Pre-release
 
-### Using Dapr Runtime
+This repository is a WIP and packages are experimental. We will publish (and republish) on npmjs when ready.
 
-We the Dapr runtime to make things as lighweight as possible. This is "thinner and lighter" that executing Dapr within Docker containers, such as the **docker-compose** method.
+## Build images
 
-```sh
-# start all frontend and backend apps concurrently with Dapr
-yarn dev # which also runs 'yarn env.set.development' to set environment vars
+We do not publish multi-arch docker images yet and make them available online. You need to clone this repo to you localhost and build images to use them.
 
-# stop serving
-# "Ctrl + C"
-```
+After cloning this repo: `make nxe.images.build`
+
+## Known Issues
+
+We're anxiously waiting for this to close to speed up builds: [Incrementally copy features near the layer they're installed #382](https://github.com/devcontainers/cli/pull/382)
+
+
+# 240.0.0.0/4
+
+| CIDR Range    | IP Range                    | Subnet Description    | Capacity           |
+| ------------- | --------------------------- | --------------------- | ------------------ |
+| 240.0.0.0/23  | 240.0.0.1 - 240.0.1.254     | Docker containers     | 510 Nodes          |
+| --            | --                          | (reserved for future) | (future use)       |
+| 244.0.0.0/12  | 244.0.0.1 - 244.15.255.254  | K3S cluster services  | 1,048,574 Services |
+| 244.16.0.0/12 | 244.16.0.1 - 244.31.255.254 | K3S cluster Pods      | 1,048,574 Pods     |

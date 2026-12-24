@@ -1,0 +1,11 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "cli": "nx",
+  "description": "Test the app with Pytest",
+  "outputCapture": "direct-nodejs",
+  "properties": {},
+  "required": [],
+  "title": "Pytest",
+  "type": "object",
+  "version": 2
+}

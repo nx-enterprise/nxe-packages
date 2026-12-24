@@ -1,0 +1,11 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "cli": "nx",
+  "description": "Lint the app with Flake8",
+  "outputCapture": "direct-nodejs",
+  "properties": {},
+  "required": [],
+  "title": "Flake8 linter",
+  "type": "object",
+  "version": 2
+}

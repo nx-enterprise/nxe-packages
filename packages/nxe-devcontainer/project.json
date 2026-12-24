@@ -1,0 +1,113 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "nxe-devcontainer",
+  "projectType": "library",
+  "sourceRoot": "packages/nxe-devcontainer/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nrwl/js:tsc",
+      "options": {
+        "assets": [
+          "packages/nxe-devcontainer/*.md",
+          {
+            "glob": "**/!(*.ts)",
+            "input": "./packages/nxe-devcontainer/src",
+            "output": "./src"
+          },
+          {
+            "glob": "**/*.d.ts",
+            "input": "./packages/nxe-devcontainer/src",
+            "output": "./src"
+          },
+          {
+            "glob": "generators.json",
+            "input": "./packages/nxe-devcontainer",
+            "output": "."
+          },
+          {
+            "glob": "executors.json",
+            "input": "./packages/nxe-devcontainer",
+            "output": "."
+          }
+        ],
+        "main": "packages/nxe-devcontainer/src/index.ts",
+        "outputPath": "dist/packages/nxe-devcontainer",
+        "tsConfig": "packages/nxe-devcontainer/tsconfig.lib.json"
+      },
+      "outputs": ["{options.outputPath}"]
+    },
+    "container": {
+      "executor": "@nx-tools/nx-container:build",
+      "options": {
+        "context": "packages/nxe-devcontainer/src/lib",
+        "file": "packages/nxe-devcontainer/src/lib/containers/Dockerfile.base",
+        "metadata": {
+          "images": ["ghcr.io/nx-enterprise/nxe-devcontainer"],
+          "tags": [
+            "base:latest",
+            "type=schedule",
+            "type=ref,event=branch",
+            "type=ref,event=tag",
+            "type=ref,event=pr",
+            "type=semver,pattern={{version}}",
+            "type=semver,pattern={{major}}.{{minor}}",
+            "type=semver,pattern={{major}}",
+            "type=sha"
+          ]
+        },
+        "platforms": ["linux/amd64", "linux/arm64"],
+        "push": true
+      }
+    },
+    "container-ci": {
+      "executor": "@nx-tools/nx-container:build",
+      "options": {
+        "context": "packages/nxe-devcontainer/src/lib",
+        "file": "packages/nxe-devcontainer/src/lib/containers/Dockerfile.base",
+        "metadata": {
+          "images": ["ghcr.io/nx-enterprise/nxe-devcontainer"],
+          "tags": [
+            "base:latest",
+            "type=schedule",
+            "type=ref,event=branch",
+            "type=ref,event=tag",
+            "type=ref,event=pr",
+            "type=semver,pattern={{version}}",
+            "type=semver,pattern={{major}}.{{minor}}",
+            "type=semver,pattern={{major}}",
+            "type=sha"
+          ]
+        },
+        "platforms": ["linux/amd64", "linux/arm64"],
+        "push": false
+      }
+    },
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "options": {
+        "lintFilePatterns": [
+          "packages/nxe-devcontainer/**/*.ts",
+          "packages/nxe-devcontainer/generators.json",
+          "packages/nxe-devcontainer/executors.json",
+          "packages/nxe-devcontainer/package.json"
+        ]
+      },
+      "outputs": ["{options.outputFile}"]
+    },
+    "test": {
+      "configurations": {
+        "ci": {
+          "ci": true,
+          "codeCoverage": true
+        }
+      },
+      "executor": "@nrwl/jest:jest",
+      "options": {
+        "jestConfig": "packages/nxe-devcontainer/jest.config.ts",
+        "passWithNoTests": true
+      },
+      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"]
+    }
+  }
+}

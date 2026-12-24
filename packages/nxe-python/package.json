@@ -1,0 +1,11 @@
+{
+  "name": "@nx-enterprise/nxe-python",
+  "version": "0.0.1",
+  "main": "src/index.js",
+  "dependencies": {
+    "@nrwl/devkit": "15.8.1",
+    "tslib": "2.5.0"
+  },
+  "executors": "./executors.json",
+  "generators": "./generators.json"
+}

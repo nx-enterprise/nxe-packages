@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "generators": {
+    "nxe-dapr": {
+      "description": "nxe-dapr generator",
+      "factory": "./src/generators/nxe-dapr/generator",
+      "schema": "./src/generators/nxe-dapr/schema.json"
+    }
+  },
+  "name": "nxe-dapr",
+  "version": "0.0.1"
+}

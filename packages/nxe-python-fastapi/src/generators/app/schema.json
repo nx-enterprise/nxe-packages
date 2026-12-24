@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "cli": "nx",
+  "id": "PythonPoetry",
+  "properties": {
+    "directory": {
+      "alias": "d",
+      "description": "A directory where the project is placed",
+      "type": "string"
+    },
+    "name": {
+      "$default": {
+        "$source": "argv",
+        "index": 0
+      },
+      "description": "The project name, used for folder structure and package reference.",
+      "type": "string",
+      "x-prompt": "What name would you like to use?"
+    },
+    "pgDb": {
+      "description": "Postgres database name",
+      "type": "string"
+    },
+    "pgPassword": {
+      "default": "dev",
+      "description": "Postgres database name",
+      "type": "string"
+    },
+    "pgUser": {
+      "description": "Postgres database user",
+      "type": "string"
+    },
+    "tags": {
+      "alias": "t",
+      "description": "Add tags to the project (used for linting)",
+      "type": "string"
+    },
+    "title": {
+      "description": "Project title - the human readable app name",
+      "type": "string"
+    }
+  },
+  "required": ["name"],
+  "title": "",
+  "type": "object"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "executors": {
+    "build": {
+      "description": "Compile Python sources or check a Django application",
+      "implementation": "./src/executors/build/executor",
+      "schema": "./src/executors/build/schema.json"
+    },
+    "lint": {
+      "description": "Lint Python files with Flake8",
+      "implementation": "./src/executors/lint/executor",
+      "schema": "./src/executors/schema.json"
+    },
+    "serve": {
+      "description": "Run a Python script or Django development server",
+      "implementation": "./src/executors/serve/executor",
+      "schema": "./src/executors/schema.json"
+    },
+    "test": {
+      "description": "Run unittest discovery or Django tests",
+      "implementation": "./src/executors/test/executor",
+      "schema": "./src/executors/schema.json"
+    }
+  }
+}

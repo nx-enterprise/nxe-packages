@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "cli": "nx",
+  "description": "Format the app with Black",
+  "outputCapture": "direct-nodejs",
+  "properties": {
+    "check": {
+      "default": false,
+      "description": "Check for formatting issues without writing files",
+      "type": "boolean"
+    }
+  },
+  "required": [],
+  "title": "Black formatter",
+  "type": "object",
+  "version": 2
+}

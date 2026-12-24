@@ -1,14 +1,14 @@
-module.exports = {
-  displayName: 'nx-python-e2e',
-  preset: '../../jest.preset.ts',
-  globals: {
-    'ts-jest': {
-      tsconfig: '<rootDir>/tsconfig.spec.json',
-    },
-  },
+export default {
+  displayName: 'nxe-python-e2e',
+  preset: '../../jest.preset.js',
   transform: {
-    '^.+\\.[tj]s$': 'ts-jest',
+    '^.+\\.[tj]s$': [
+      'ts-jest',
+      {
+        tsconfig: '<rootDir>/tsconfig.spec.json',
+      },
+    ],
   },
   moduleFileExtensions: ['ts', 'js', 'html'],
-  coverageDirectory: '../../coverage/e2e/nx-python-e2e',
+  coverageDirectory: '../../coverage/e2e/nxe-python-e2e',
 };
