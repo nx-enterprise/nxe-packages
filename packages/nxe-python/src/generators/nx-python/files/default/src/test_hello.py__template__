@@ -1,0 +1,13 @@
+import unittest
+
+from hello import HelloFactory
+
+
+class HelloTest(unittest.TestCase):
+    def test_message(self):
+        hello = HelloFactory(user="Human")
+        self.assertEqual(hello.user, 'Hello Human')
+
+
+if __name__ == '__main__':
+    unittest.main()

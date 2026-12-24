@@ -13,7 +13,7 @@
         "$source": "argv",
         "index": 0
       },
-      "description": "",
+      "description": "Application name",
       "type": "string",
       "x-prompt": "What name would you like to use?"
     },
@@ -21,9 +21,16 @@
       "alias": "t",
       "description": "Add tags to the project (used for linting)",
       "type": "string"
+    },
+    "template": {
+      "alias": "f",
+      "default": "default",
+      "description": "Application template",
+      "enum": ["default", "django"],
+      "type": "string"
     }
   },
   "required": ["name"],
-  "title": "",
+  "title": "Python application",
   "type": "object"
 }

@@ -1,11 +1,34 @@
 {
   "$schema": "http://json-schema.org/schema",
   "cli": "nx",
-  "description": "",
+  "description": "Compile Python sources or check a Django application",
   "outputCapture": "direct-nodejs",
-  "properties": {},
-  "required": [],
-  "title": "Build executor",
+  "properties": {
+    "cmd": {
+      "default": "python3",
+      "description": "Python interpreter executable",
+      "type": "string"
+    },
+    "cwd": {
+      "description": "Working directory relative to the workspace (defaults to the project root)",
+      "type": "string"
+    },
+    "main": {
+      "description": "Workspace-relative entry point",
+      "type": "string"
+    },
+    "outputPath": {
+      "description": "Workspace-relative output directory for compiled Python files",
+      "type": "string"
+    },
+    "templateType": {
+      "default": "default",
+      "enum": ["default", "django"],
+      "type": "string"
+    }
+  },
+  "required": ["main"],
+  "title": "Python build",
   "type": "object",
   "version": 2
 }

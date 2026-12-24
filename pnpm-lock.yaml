@@ -217,7 +217,12 @@ importers:
     specifiers: {}
 
   packages/nxe-python:
-    specifiers: {}
+    specifiers:
+      '@nrwl/devkit': 15.8.1
+      tslib: 2.5.0
+    dependencies:
+      '@nrwl/devkit': 15.8.1_2nflafjrazvbjisem7uag7kkbm
+      tslib: 2.5.0
 
   packages/nxe-python-fastapi:
     specifiers:

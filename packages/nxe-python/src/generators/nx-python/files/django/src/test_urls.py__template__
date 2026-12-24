@@ -1,0 +1,7 @@
+from django.test import SimpleTestCase
+from django.urls import reverse
+
+
+class AdminTest(SimpleTestCase):
+    def test_admin_url(self):
+        self.assertEqual(reverse('admin:index'), '/admin/')

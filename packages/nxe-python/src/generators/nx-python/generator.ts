@@ -3,59 +3,54 @@ import {
   formatFiles,
   generateFiles,
   getWorkspaceLayout,
+  joinPathFragments,
   names,
-  offsetFromRoot,
   Tree,
 } from '@nrwl/devkit';
-import * as path from 'path';
+import { join } from 'path';
 import { NxPythonGeneratorSchema } from './schema';
 
-interface NormalizedSchema extends NxPythonGeneratorSchema {
-  projectName: string;
-  projectRoot: string;
-  projectDirectory: string;
-  parsedTags: string[];
-}
-
-function normalizeOptions(tree: Tree, options: NxPythonGeneratorSchema): NormalizedSchema {
-  const name = names(options.name).fileName;
-  const projectDirectory = options.directory ? `${names(options.directory).fileName}/${name}` : name;
-  const projectName = projectDirectory.replace(new RegExp('/', 'g'), '-');
-  const projectRoot = `${getWorkspaceLayout(tree).libsDir}/${projectDirectory}`;
-  const parsedTags = options.tags ? options.tags.split(',').map((s) => s.trim()) : [];
-
-  return {
-    ...options,
-    projectName,
-    projectRoot,
-    projectDirectory,
-    parsedTags,
-  };
-}
-
-function addFiles(tree: Tree, options: NormalizedSchema) {
-  const templateOptions = {
-    ...options,
-    ...names(options.name),
-    offsetFromRoot: offsetFromRoot(options.projectRoot),
-    template: '',
-  };
-  generateFiles(tree, path.join(__dirname, 'files'), options.projectRoot, templateOptions);
-}
-
-export default async function (tree: Tree, options: NxPythonGeneratorSchema) {
-  const normalizedOptions = normalizeOptions(tree, options);
-  addProjectConfiguration(tree, normalizedOptions.projectName, {
-    root: normalizedOptions.projectRoot,
-    projectType: 'library',
-    sourceRoot: `${normalizedOptions.projectRoot}/src`,
+export default async function application(tree: Tree, options: NxPythonGeneratorSchema) {
+  const templateType = options.template ?? 'default';
+  if (templateType !== 'default' && templateType !== 'django') {
+    throw new Error('Choose the default or django template.');
+  }
+  const parts = [...(options.directory ? options.directory.split(/[\\/]/) : []), options.name].map(
+    (part) => names(part).fileName,
+  );
+  if (parts.some((part) => !/^[a-z0-9][a-z0-9_-]*$/i.test(part))) {
+    throw new Error('Use letters, digits, underscores or hyphens in project and directory names.');
+  }
+  const projectName = parts.join('-');
+  const root = joinPathFragments(getWorkspaceLayout(tree).appsDir, ...parts);
+  const sourceRoot = joinPathFragments(root, 'src');
+  const django = templateType === 'django';
+  const main = django ? joinPathFragments(root, 'manage.py') : joinPathFragments(sourceRoot, 'hello.py');
+  const app = { templateType, main };
+  addProjectConfiguration(tree, projectName, {
+    root,
+    sourceRoot,
+    projectType: 'application',
+    tags:
+      options.tags
+        ?.split(',')
+        .map((tag) => tag.trim())
+        .filter(Boolean) ?? [],
     targets: {
       build: {
         executor: '@nx-enterprise/nxe-python:build',
+        ...(django
+          ? { options: app }
+          : {
+              outputs: ['{options.outputPath}'],
+              options: { ...app, outputPath: joinPathFragments('dist', root) },
+            }),
       },
+      serve: { executor: '@nx-enterprise/nxe-python:serve', options: app },
+      lint: { executor: '@nx-enterprise/nxe-python:lint', options: app },
+      test: { executor: '@nx-enterprise/nxe-python:test', options: app },
     },
-    tags: normalizedOptions.parsedTags,
   });
-  addFiles(tree, normalizedOptions);
+  generateFiles(tree, join(__dirname, 'files', templateType), root, { projectName, template: '' });
   await formatFiles(tree);
 }
