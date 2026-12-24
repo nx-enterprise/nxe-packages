@@ -1,0 +1,11 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "cli": "nx",
+  "description": "Check PHP syntax",
+  "outputCapture": "direct-nodejs",
+  "properties": {},
+  "required": [],
+  "title": "PHP lint",
+  "type": "object",
+  "version": 2
+}

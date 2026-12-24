@@ -1,10 +1,17 @@
 {
   "$schema": "http://json-schema.org/schema",
   "generators": {
-    "nxe-php": {
-      "description": "nxe-php generator",
-      "factory": "./src/generators/nxe-php/generator",
-      "schema": "./src/generators/nxe-php/schema.json"
+    "application": {
+      "aliases": ["app"],
+      "description": "Generate a PHP application",
+      "factory": "./src/generators/application/generator",
+      "schema": "./src/generators/schema.json"
+    },
+    "library": {
+      "aliases": ["lib", "nxe-php"],
+      "description": "Generate a PHP library",
+      "factory": "./src/generators/library/generator",
+      "schema": "./src/generators/schema.json"
     }
   },
   "name": "nxe-php",

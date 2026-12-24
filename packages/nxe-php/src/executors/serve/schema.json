@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "cli": "nx",
+  "description": "Run the PHP application",
+  "properties": {
+    "arguments": {
+      "default": [],
+      "description": "Command line arguments for the application",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "cmd": {
+      "default": "php",
+      "description": "Name of the php binary (usually 'php')",
+      "type": "string"
+    },
+    "cwd": {
+      "default": "",
+      "description": "Working directory from which to run the application",
+      "type": "string"
+    },
+    "index": {
+      "default": "index.php",
+      "description": "Workspace-relative entry point, or index.php in the working directory",
+      "type": "string"
+    }
+  },
+  "required": [],
+  "title": "Serve executor",
+  "type": "object"
+}

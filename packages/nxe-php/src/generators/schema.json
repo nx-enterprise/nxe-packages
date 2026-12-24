@@ -13,7 +13,7 @@
         "$source": "argv",
         "index": 0
       },
-      "description": "",
+      "description": "Project name",
       "type": "string",
       "x-prompt": "What name would you like to use?"
     },
@@ -24,6 +24,6 @@
     }
   },
   "required": ["name"],
-  "title": "",
+  "title": "PHP project",
   "type": "object"
 }

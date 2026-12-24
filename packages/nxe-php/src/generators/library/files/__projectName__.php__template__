@@ -1,0 +1,5 @@
+<?php
+
+return static function (string $name): string {
+    return "Hello $name!";
+};
