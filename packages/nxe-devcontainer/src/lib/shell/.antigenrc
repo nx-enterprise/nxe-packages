@@ -1,0 +1,39 @@
+#!/bin/zsh
+
+# lets start
+antigen use oh-my-zsh
+
+# theme
+antigen theme romkatv/powerlevel10k
+
+# bundles
+antigen bundles <<EOBUNDLES
+    kubectl
+    kubectl-fzf
+    common-aliases
+    docker
+    encode64
+    git
+    git-extras
+    gnu-utils
+    npm
+    nix
+    history
+    jsontools
+    helmfile
+    gitignore
+    colorize
+    perms
+    python
+    zsh-users/zsh-completions
+    zsh-users/zsh-syntax-highlighting
+    zsh-users/zsh-autosuggestions
+    zsh-users/zsh-history-substring-search
+    command-not-found
+    unixorn/autoupdate-antigen.zshplugin
+EOBUNDLES
+
+# gem rails ruby composer
+
+# Tell Antigen that you are done.
+antigen apply

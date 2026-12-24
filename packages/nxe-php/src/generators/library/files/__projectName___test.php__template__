@@ -1,0 +1,6 @@
+<?php
+
+$greet = require __DIR__ . '/<%= projectName %>.php';
+if ($greet('world') !== 'Hello world!') {
+    throw new RuntimeException('Unexpected greeting');
+}

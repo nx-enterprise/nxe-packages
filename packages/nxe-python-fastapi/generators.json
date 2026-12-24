@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "generators": {
+    "app": {
+      "description": "fastapi app generator",
+      "factory": "./src/generators/app/generator",
+      "schema": "./src/generators/app/schema.json"
+    }
+  },
+  "name": "nxe-python-fastapi",
+  "version": "0.0.1"
+}

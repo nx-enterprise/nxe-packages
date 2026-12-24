@@ -6,7 +6,7 @@
 /out-tsc
 
 # dependencies
-/node_modules
+node_modules
 
 # IDEs and editors
 /.idea
@@ -50,6 +50,4 @@ Thumbs.db
 .docusaurus/
 .cache-loader/
 
-# PHP
-bin/
-vendor/
+.env

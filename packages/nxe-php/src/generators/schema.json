@@ -1,0 +1,29 @@
+{
+  "$id": "NxPhp",
+  "$schema": "http://json-schema.org/schema",
+  "cli": "nx",
+  "properties": {
+    "directory": {
+      "alias": "d",
+      "description": "A directory where the project is placed",
+      "type": "string"
+    },
+    "name": {
+      "$default": {
+        "$source": "argv",
+        "index": 0
+      },
+      "description": "Project name",
+      "type": "string",
+      "x-prompt": "What name would you like to use?"
+    },
+    "tags": {
+      "alias": "t",
+      "description": "Add tags to the project (used for linting)",
+      "type": "string"
+    }
+  },
+  "required": ["name"],
+  "title": "PHP project",
+  "type": "object"
+}

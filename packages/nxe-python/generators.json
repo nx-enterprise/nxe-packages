@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "generators": {
+    "nxe-python": {
+      "description": "nxe-python generator",
+      "factory": "./src/generators/nxe-python/generator",
+      "schema": "./src/generators/nxe-python/schema.json"
+    }
+  },
+  "name": "nxe-python",
+  "version": "0.0.1"
+}

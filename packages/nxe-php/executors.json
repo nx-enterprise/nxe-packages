@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "executors": {
+    "build": {
+      "description": "Copy PHP sources to the output directory",
+      "implementation": "./src/executors/build/executor",
+      "schema": "./src/executors/build/schema.json"
+    },
+    "lint": {
+      "description": "Check PHP syntax",
+      "implementation": "./src/executors/lint/executor",
+      "schema": "./src/executors/lint/schema.json"
+    },
+    "serve": {
+      "description": "Run a PHP entry point",
+      "implementation": "./src/executors/serve/executor",
+      "schema": "./src/executors/serve/schema.json"
+    },
+    "test": {
+      "description": "Run PHP test scripts",
+      "implementation": "./src/executors/test/executor",
+      "schema": "./src/executors/test/schema.json"
+    }
+  }
+}

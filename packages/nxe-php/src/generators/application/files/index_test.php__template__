@@ -1,0 +1,7 @@
+<?php
+
+ob_start();
+require __DIR__ . '/index.php';
+if (ob_get_clean() !== "Hello <%= projectName %>!" . PHP_EOL) {
+    throw new RuntimeException('Unexpected greeting');
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "cli": "nx",
+  "description": "Run PHP test scripts",
+  "outputCapture": "direct-nodejs",
+  "properties": {},
+  "required": [],
+  "title": "PHP test",
+  "type": "object",
+  "version": 2
+}

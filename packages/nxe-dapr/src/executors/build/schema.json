@@ -1,0 +1,11 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "cli": "nx",
+  "description": "",
+  "outputCapture": "direct-nodejs",
+  "properties": {},
+  "required": [],
+  "title": "Build executor",
+  "type": "object",
+  "version": 2
+}
